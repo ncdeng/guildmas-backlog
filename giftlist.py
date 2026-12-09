@@ -10,9 +10,13 @@ import sys
 def load_gifts(path):
     with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines()
-    # TODO(backlog): lines starting with "#" are comments in the gift list file,
-    # and blank lines are just spacing, but both are currently counted as gifts.
-    return [line.strip() for line in lines]
+    gifts = []
+    for line in lines:
+        gift = line.strip()
+        if not gift or gift.startswith("#"):
+            continue
+        gifts.append(gift)
+    return gifts
 
 
 def format_list(gifts):
