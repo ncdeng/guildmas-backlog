@@ -13,4 +13,10 @@ python3 giftlist.py gifts.txt
 ## Gift list format
 
 One gift per line. Lines starting with `#` are comments, and blank lines are
-just spacing.
+just spacing. Comments and blank lines are skipped when the list is loaded.
+
+## Tests
+
+```bash
+python3 -m unittest -v
+```
